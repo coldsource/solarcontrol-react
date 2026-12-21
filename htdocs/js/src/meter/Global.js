@@ -32,16 +32,17 @@ export class Global extends React.Component
 		this.reloadConfig = this.reloadConfig.bind(this);
 	}
 
-	async componentDidMount() {
+	componentDidMount() {
 		this.meter = new Meter(this.update);
 
 		Config.instance.Subscribe(this.reloadConfig);
 
-		let limits = await API.instance.command('storage', 'get', {name: 'limits'});
-		if(limits===null)
-			limits = {};
+		API.instance.command('storage', 'get', {name: 'limits'}).then(limits => {
+			if(limits===null)
+				limits = {};
 
-		this.setState({limits: limits});
+			this.setState({limits: limits});
+		});
 
 		ProtocolDevice.instance.Subscribe('electrical', 0, this.reload);
 		ProtocolDevice.instance.Subscribe('electrical', 'grid', this.reload_grid);
