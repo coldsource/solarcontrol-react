@@ -1,11 +1,39 @@
-$padding: 8px;
+$padding: 10px;
 
 div.sc-devices {
-	div.actions {
-		font-size: 1.5rem;
-		text-align: right;
-		i {
-			margin-left: 0.75rem;
+	color: $color-text-normal;
+
+	div.header {
+		border: 1px solid $color-border;
+		border-radius: $border-radius;
+		background: linear-gradient(rgb(228, 243, 247) 40%, rgb(255, 255, 255) 100%);
+
+		display: grid;
+		grid-template-columns: auto auto;
+		align-items: center;
+
+		padding: 10px;
+		margin-bottom: 1rem;
+
+		div.summary {
+			h1 {
+				font-size: 1.4rem;
+				margin: 0 0 0.5rem 0;
+			}
+
+			h2 {
+				font-size: 0.8rem;
+				margin: 0;
+				color: $color-text-light;
+			}
+		}
+
+		div.actions {
+			font-size: 1.5rem;
+			text-align: right;
+			i {
+				margin-left: 0.75rem;
+			}
 		}
 	}
 
@@ -14,41 +42,63 @@ div.sc-devices {
 	}
 
 	div.list, div.sc-drag-drop-zone {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 1rem;
+
 		div.device {
 			position: relative;
-			margin-top: 0.5rem;
-			margin-bottom: 0.5rem;
-			background-color: $color-card-background;
 			padding: $padding;
-			border-radius: 10px;
+
+			border-radius: $border-radius;
+			border: 1px solid $color-border;
+			box-shadow: rgba(23, 50, 77, 0.1) 0px 4px 14px;
+
 			font-size: 1.3rem;
+
 			display: grid;
-			grid-template-columns: 2rem 1fr 2rem;
+			grid-template-columns: 5rem 1fr 3rem;
 			gap: 0.8rem;
 			align-items: center;
 
-			&>div:first-of-type {
-				font-size: 2.2rem;
+			&>div.type {
+				background-color: $color-card-background;
+				border-radius: $border-radius;
+				text-align: center;
+				padding: 0.2rem;
+
+				.icon {
+					font-size: 1.6rem;
+				}
+
+				.text {
+					font-size: 0.8rem;
+					font-weight: bold;
+				}
 			}
 
-			&>div:last-of-type {
+			&>div.action:not(:empty) {
 				font-size: 2.2rem;
+				border-radius: 50%;
+				background: red;
+				aspect-ratio: 1;
+				display: grid;
+				place-items: center;
+				background-color: $color-card-background-light;
 			}
 
 			.name {
 				font-weight: bold;
 			}
 
-			.power {
-				font-style: italic;
-				font-size: 0.9rem;
-			}
-
-			ul.power {
+			ul {
 				display: block;
 				margin: 0;
 				padding: 0;
 				list-style-type: none;
+				margin-top: 0.3rem;
+				font-style: italic;
+				font-size: 0.9rem;
 				li + li::before {
 					content: '\00a0\00a0·\00a0\00a0';
 				}

@@ -156,26 +156,42 @@ export class DevicesElectrical extends React.Component
 
 		return devices.map(device => {
 			let cl_auto = 'scf-sun';
+			let lbl_auto = 'AUTO';
 			if(device.device_type=='passive')
+			{
 				cl_auto = 'scf-meter';
+				lbl_auto = 'METER';
+			}
 			else if(device.device_type=='battery')
+			{
 				cl_auto = 'scf-battery';
+				lbl_auto = 'BATTERY';
+			}
 
 			let cl_manual = 'scf-hand';
+			let lbl_manual = 'MANUAL';
 			if(device.manual_timeout!==undefined && device.manual_timeout>0)
+			{
 				cl_manual = 'scf-spinner';
+				lbl_manual = 'PROG';
+			}
 
 			return (
 				<div key={device.device_id} className="device">
-					<div>
-						<i className={"scf " + ((device.manual)?cl_manual:cl_auto)} onClick={mode=='list'?(() => { if(device.manual) this.setManualState(device.device_id, "auto") }):(() => {})} />
+					<div className="type">
+						<div className="icon">
+							<i className={"scf " + ((device.manual)?cl_manual:cl_auto)} onClick={mode=='list'?(() => { if(device.manual) this.setManualState(device.device_id, "auto") }):(() => {})} />
+						</div>
+						<div className="text">
+							{((device.manual)?lbl_manual:lbl_auto)}
+						</div>
 					</div>
 					<div>
 						<span className="name" onClick={ mode=='list'?(() => this.edit(device.device_id)):(() => {}) }>
 							{device.device_name}
 							{!device.enabled?(<span className="notice"> (disabled)</span>):''}
 						</span>
-						<ul className="power">
+						<ul>
 							{this.renderPower(device.power)}
 							{this.renderSOC(device)}
 							{this.renderTemperature(device)}
@@ -183,7 +199,7 @@ export class DevicesElectrical extends React.Component
 						</ul>
 						{device.offline?(<div className="offline" onClick={ mode=='list'?(() => this.edit(device.device_id)):(() => {}) }>OFFLINE</div>):''}
 					</div>
-					<div>
+					<div className="action">
 						{this.renderAction(device)}
 					</div>
 				</div>
@@ -229,11 +245,13 @@ export class DevicesElectrical extends React.Component
 		{
 			return (
 				<div className="sc-devices">
-					<div className="actions">
-						<i className="scf scf-cross" onClick={ () => this.setState({prio: false}) }></i>
-					</div>
-					<div className="center">
-						Set devices offload priority (first in the list is most prioritary)
+					<div className="header">
+						<div className="summary">
+							<h2>Set devices offload priority (first is most prioritary)</h2>
+						</div>
+						<div className="actions">
+							<i className="scf scf-cross" onClick={ () => this.setState({prio: false}) }></i>
+						</div>
 					</div>
 					<DragDropZone items={this.renderDevices('prio')} onChange={this.changePrio} />
 				</div>
@@ -242,9 +260,15 @@ export class DevicesElectrical extends React.Component
 
 		return (
 			<div className="sc-devices">
-				<div className="actions">
-					<i className="scf scf-priority" onClick={ () => this.setState({prio: true}) }></i>
-					<i className="scf scf-plus" onClick={ () => this.setState({creating: true}) }></i>
+				<div className="header">
+					<div className="summary">
+						<h1>Electrical devices</h1>
+						<h2>{this.state.devices.length} devices</h2>
+					</div>
+					<div className="actions">
+						<i className="scf scf-priority" onClick={ () => this.setState({prio: true}) }></i>
+						<i className="scf scf-plus" onClick={ () => this.setState({creating: true}) }></i>
+					</div>
 				</div>
 				<div className="list">
 					{this.renderDevices()}

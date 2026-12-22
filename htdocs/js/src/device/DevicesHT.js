@@ -151,8 +151,14 @@ export class DevicesHT extends React.Component
 		return (
 			<div className="sc-devices">
 				{this.renderGraph()}
-				<div className="actions">
-					<i className="scf scf-plus" onClick={ () => this.setState({creating: true}) }></i>
+				<div className="header">
+					<div className="summary">
+						<h1>Weather devices</h1>
+						<h2>{this.state.devices.length} devices</h2>
+					</div>
+					<div className="actions">
+						<i className="scf scf-plus" onClick={ () => this.setState({creating: true}) }></i>
+					</div>
 				</div>
 				<div className="list">
 					{this.renderDevices()}
