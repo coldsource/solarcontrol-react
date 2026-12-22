@@ -5,8 +5,6 @@ export class DeviceType extends React.Component
 	}
 
 	render() {
-		console.log(this.props.device.device_type);
-		console.log(DeviceType.types[this.props.device.device_type]);
 		return (
 			<i className={"scf " + DeviceType.types[this.props.device.device_type].icon}></i>
 		);

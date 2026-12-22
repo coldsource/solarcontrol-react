@@ -4,7 +4,7 @@ import {Device} from '../websocket/Device.js';
 import {SOC} from '../ui/SOC.js';
 import {KW} from '../ui/KW.js';
 import {Time} from '../ui/Time.js';
-import {DeviceType} from '../ui/DeviceType.js';
+import {DeviceTile} from '../ui/DeviceTile.js';
 
 export class BatteryState extends React.Component
 {
@@ -65,12 +65,7 @@ export class BatteryState extends React.Component
 				return;
 
 			return (
-				<li key={device.device_id}>
-					<div className="icon">
-						<DeviceType device={device} />
-					</div>
-					<div className="text">{device.device_name}</div>
-				</li>
+				<DeviceTile key={device.device_id} device={device} />
 			);
 		});
 	}
