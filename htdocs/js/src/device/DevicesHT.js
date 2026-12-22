@@ -113,8 +113,10 @@ export class DevicesHT extends React.Component
 			let icon = device.device_type=='wind'?'scf-wind':'scf-thermometer-droplet';
 			return (
 				<div key={device.device_id} className="device">
-					<div>
-						<i className={"scf " + icon} />
+					<div className="type">
+						<div className="icon">
+							<i className={"scf " + icon} />
+						</div>
 					</div>
 					<div>
 						<span className="name" onClick={ () => this.edit(device.device_id) }>
