@@ -260,7 +260,7 @@ export class DevicesElectrical extends React.Component
 
 		return (
 			<div className="sc-devices">
-				<div className="header">
+				<div className="layout-header">
 					<div className="summary">
 						<h1>Electrical devices</h1>
 						<h2>{this.state.devices.length} devices</h2>

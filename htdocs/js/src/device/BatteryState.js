@@ -4,6 +4,7 @@ import {Device} from '../websocket/Device.js';
 import {SOC} from '../ui/SOC.js';
 import {KW} from '../ui/KW.js';
 import {Time} from '../ui/Time.js';
+import {DeviceType} from '../ui/DeviceType.js';
 
 export class BatteryState extends React.Component
 {
@@ -60,8 +61,16 @@ export class BatteryState extends React.Component
 			if(device.on_battery===undefined || !device.on_battery)
 				return;
 
+			if(device.device_type=='controller')
+				return;
+
 			return (
-				<div key={device.device_id}>{device.device_name}</div>
+				<li key={device.device_id}>
+					<div className="icon">
+						<DeviceType device={device} />
+					</div>
+					<div className="text">{device.device_name}</div>
+				</li>
 			);
 		});
 	}
@@ -73,10 +82,12 @@ export class BatteryState extends React.Component
 			return;
 
 		return (
-			<React.Fragment>
-				<dt>Temperature</dt>
-				<dd>{battery.temperature.toFixed(1)} °C</dd>
-			</React.Fragment>
+			<li>
+				<div className="icon">
+					<i className="scf scf-thermometer"></i>
+				</div>
+				<div className="text">{battery.temperature.toFixed(1)}&#160;°C</div>
+			</li>
 		);
 	}
 
@@ -89,18 +100,16 @@ export class BatteryState extends React.Component
 		if(battery.estimated_time>=0)
 		{
 			return (
-				<React.Fragment>
-					<dt>Charging time</dt>
-					<dd><Time value={battery.estimated_time} /></dd>
-				</React.Fragment>
+				<h2>
+					Charging time <Time value={battery.estimated_time} />
+				</h2>
 			);
 		}
 
 		return (
-			<React.Fragment>
-				<dt>Discharging time</dt>
-				<dd><Time value={Math.abs(battery.estimated_time)} /></dd>
-			</React.Fragment>
+			<h2>
+				Discharging time <Time value={Math.abs(battery.estimated_time)} />
+			</h2>
 		);
 	}
 
@@ -110,10 +119,12 @@ export class BatteryState extends React.Component
 			return;
 
 		return (
-			<React.Fragment>
-				<dt>Offload State</dt>
-				<dd>{battery.offload_state}</dd>
-			</React.Fragment>
+			<li>
+				<div className="icon">
+					<i className="scf scf-pv"></i>
+				</div>
+				<div className="text">{battery.offload_state=='allowed'?'Offload on':'Offload off'}</div>
+			</li>
 		);
 	}
 
@@ -122,11 +133,84 @@ export class BatteryState extends React.Component
 		if(battery.device_config.charge===undefined)
 			return;
 
+		if(!battery.charge_required)
+			return;
+
 		return (
-			<React.Fragment>
-				<dt>Charge required</dt>
-				<dd>{battery.charge_required?'Yes':'No'}</dd>
-			</React.Fragment>
+			<li>
+				<div className="icon">
+					<i className="scf scf-battery-bolt-charge"></i>
+				</div>
+				<div className="text">Charge required</div>
+			</li>
+		);
+	}
+
+	renderState() {
+		const battery = this.state.devicebattery;
+		return (
+			<li>
+				<div className="icon">
+					<i className={"scf " + (battery.state=='battery'?'scf-battery':'scf-electricity')}></i>
+				</div>
+				<div className="text">{battery.state=='battery'?'Battery':'Grid'}</div>
+			</li>
+		);
+	}
+
+	renderBatteryState() {
+		const battery = this.state.devicebattery;
+		const soc_states = {
+			float: {icon: 'scf-balance', label: 'Float'},
+			charging: {icon: 'scf-battery-bolt-charge', label: 'Charging'},
+			discharging: {icon: 'scf-battery-bolt-discharge', label: 'Discharging'},
+			backup: {icon: 'scf-battery-bolt off', label: 'Backup'},
+		};
+
+		return (
+			<li>
+				<div className="icon">
+					<i className={"scf " + soc_states[battery.soc_state].icon}></i>
+				</div>
+				<div className="text">{soc_states[battery.soc_state].label}</div>
+			</li>
+		);
+	}
+
+	renderBatteryVoltage() {
+		const battery = this.state.devicebattery;
+		return (
+			<li>
+				<div className="icon">
+					<i className="scf scf-battery-voltage"></i>
+				</div>
+				<div className="text">{battery.voltage.toFixed(2)}&#160;V</div>
+			</li>
+		);
+	}
+
+	renderBatteryCurrent() {
+		const battery = this.state.devicebattery;
+		return (
+			<li>
+				<div className="icon">
+					<i className="scf scf-current-dc"></i>
+				</div>
+				<div className="text">{Math.abs(battery.current).toFixed(1)}&#160;A</div>
+			</li>
+		);
+	}
+
+	renderBatteryPower() {
+		const battery = this.state.devicebattery;
+		const power = Math.abs(this.state.devicebattery.voltage * this.state.devicebattery.current);
+		return (
+			<li>
+				<div className="icon">
+					<i className="scf scf-bolt"></i>
+				</div>
+				<div className="text"><KW value={power} /></div>
+			</li>
 		);
 	}
 
@@ -139,25 +223,31 @@ export class BatteryState extends React.Component
 
 		return (
 			<div className="sc-batterystate">
+				<div className="layout-header">
+					<div className="summary">
+						<h1>Battery</h1>
+						{this.renderEstimatedTime()}
+					</div>
+					<div className="actions"></div>
+				</div>
 				{this.renderSOC()}
-				<h2>Battery</h2>
-				<dl>
-					<dt>State</dt>
-					<dd>{battery.state}</dd>
-					<dt>Voltage</dt>
-					<dd>{battery.voltage.toFixed(2)}&#160;V</dd>
-					<dt>Current</dt>
-					<dd>{Math.abs(battery.current).toFixed(1)}&#160;A</dd>
-					<dt>Power</dt>
-					<dd><KW value={power} /></dd>
-					<dt>SOC State</dt>
-					<dd>{battery.soc_state}</dd>
-					{this.renderEstimatedTime()}
+				<ul className="layout-tiles">
+					{this.renderState()}
+					{this.renderBatteryState()}
+					{this.renderBatteryVoltage()}
+					{this.renderBatteryCurrent()}
+					{this.renderBatteryPower()}
 					{this.renderOffloadState()}
 					{this.renderChargeRequired()}
 					{this.renderTemperature()}
-				</dl>
-				<h2>Inverter output</h2>
+				</ul>
+				<br /><br />
+				<div className="layout-header">
+					<div className="summary">
+						<h1><i className="scf scf-sine"></i>&#160;Inverter output</h1>
+					</div>
+					<div className="actions"></div>
+				</div>
 				<dl>
 					<dt>Power</dt>
 					<dd><KW value={battery.power} /></dd>
@@ -166,8 +256,16 @@ export class BatteryState extends React.Component
 					<dt>Frequency</dt>
 					<dd>{battery.output_frequency.toFixed(1)}&#160;Hz</dd>
 				</dl>
-				<h2>Devices on battery</h2>
-				{this.renderBatteryDevices()}
+				<br /><br />
+				<div className="layout-header">
+					<div className="summary">
+						<h1><i className="scf scf-plug"></i>&#160;Devices on battery</h1>
+					</div>
+					<div className="actions"></div>
+				</div>
+				<ul className="layout-tiles">
+					{this.renderBatteryDevices()}
+				</ul>
 			</div>
 		);
 	}

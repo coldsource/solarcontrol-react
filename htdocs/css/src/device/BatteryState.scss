@@ -1,6 +1,8 @@
 .sc-batterystate {
+	color: $color-text-normal;
+
 	.soc {
-		border: 1px solid black;
+		border: 1px solid grey;
 		border-radius: 10px;
 		height: 30px;
 		display: flex;

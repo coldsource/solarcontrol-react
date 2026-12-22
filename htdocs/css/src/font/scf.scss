@@ -252,3 +252,27 @@
 .scf-info:before {
 	content: "\e03b";
 }
+
+.scf-balance:before {
+	content: "\e03c";
+}
+
+.scf-battery-bolt:before {
+	content: "\e03d";
+}
+
+.scf-battery-bolt-charge:before {
+	content: "\e03e";
+}
+
+.scf-battery-bolt-discharge:before {
+	content: "\e03f";
+}
+
+.scf-battery-voltage:before {
+	content: "\e040";
+}
+
+.scf-current-dc:before {
+	content: "\e041";
+}
