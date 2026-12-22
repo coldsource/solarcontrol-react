@@ -127,7 +127,7 @@ export class Energy extends React.Component
 		if(this.state.device_chooser)
 		{
 			return (
-				<Subscreen onClose={ () => this.setState({device_chooser: false}) }>
+				<Subscreen title="Choose the device you want to see" onClose={ () => this.setState({device_chooser: false}) }>
 					<SelectDevice onChange={ ev => this.setState({device_chooser: false, device: ev.target.value.name}) } type="energy" />
 				</Subscreen>
 			);
