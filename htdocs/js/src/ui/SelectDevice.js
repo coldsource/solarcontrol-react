@@ -1,4 +1,5 @@
 import {Device} from '../websocket/Device.js';
+import {DeviceTile} from './DeviceTile.js';
 
 export class SelectDevice extends React.Component
 {
@@ -28,16 +29,16 @@ export class SelectDevice extends React.Component
 			return 1;
 		}).map(device => {
 			return (
-				<div key={device.device_id} onClick={ () => this.props.onChange({target: {name: this.props.name, value: {id: device.device_id, name: device.device_name}}}) }>{device.device_name}</div>
+				<DeviceTile key={device.device_id} device={device} onClick={ () => this.props.onChange({target: {name: this.props.name, value: {id: device.device_id, name: device.device_name}}}) } />
 			);
 		});
 	}
 
 	render() {
 		return (
-			<div className="sc-select-device">
+			<ul className="layout-tiles">
 				{this.renderDevices()}
-			</div>
+			</ul>
 		);
 	}
 }
