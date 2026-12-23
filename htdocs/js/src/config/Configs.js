@@ -4,6 +4,7 @@ import {Temperatures} from './Temperatures.js';
 import {Pricing} from './Pricing.js';
 import {Limits} from './Limits.js';
 import {Stats} from './Stats.js';
+import {Infos} from './Infos.js';
 import {Subscreen} from '../ui/Subscreen.js';
 import {DeviceElectrical} from '../device/DeviceElectrical.js';
 import {DeviceBattery} from '../device/DeviceBattery.js';
@@ -41,6 +42,7 @@ export class Configs extends React.Component
 			{name: 'State logs', icon: 'scf-logs', value: 'logs'},
 			{name: 'Statistics', icon: 'scf-stats', value: 'stats'},
 			{name: 'Advanced', icon: 'scf-cogs', value: 'advanced'},
+			{name: 'Infos', icon: 'scf-info', value: 'infos'},
 		];
 	}
 
@@ -158,6 +160,8 @@ export class Configs extends React.Component
 			return (<div className="sc-deviceconfig"><DeviceHWS /></div>);
 		else if(this.state.screen=='battery')
 			return (<div className="sc-deviceconfig"><DeviceBattery id="-4" parts={['Voltmeter', 'Meter', 'ControlBattery', 'BatteryPolicy*', 'BatteryBackup*', 'BatteryOffload', 'BatteryCharge']} /></div>);
+		else if(this.state.screen=='infos')
+			return (<Infos />);
 	}
 
 	render() {

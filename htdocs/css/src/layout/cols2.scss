@@ -1,0 +1,21 @@
+dl.cols2 {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.5rem;
+
+	&.highlight {
+		dd {
+			color: $color-text-highlight;
+			font-weight: bold;
+		}
+	}
+
+	dt {
+		margin: 0;
+		font-weight: bold;
+	}
+
+	dd {
+		margin: 0;
+	}
+}
