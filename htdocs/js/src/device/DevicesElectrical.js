@@ -245,7 +245,7 @@ export class DevicesElectrical extends React.Component
 		{
 			return (
 				<div className="sc-devices">
-					<div className="header">
+					<div className="layout-header">
 						<div className="summary">
 							<h2>Set devices offload priority (first is most prioritary)</h2>
 						</div>
