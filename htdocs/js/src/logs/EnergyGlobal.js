@@ -195,7 +195,7 @@ export class EnergyGlobal extends React.Component
 				return;
 
 			return (
-				<tr key="total">
+				<tr key="total" className="total">
 					<td><b>Total</b></td>
 					<td>{this.renderKWHEuro(total[device].consumption, 'global')}</td>
 					<td>{this.renderKWHEuro(total[device].offload, 'global')}</td>
@@ -208,7 +208,7 @@ export class EnergyGlobal extends React.Component
 		if(this.state.mode=='global')
 		{
 			return (
-				<tr key="total">
+				<tr key="total" className="total">
 					<td><b>Total</b></td>
 					<td>{this.renderKWHEuro(total.grid.consumption, 'global')}</td>
 					<td>{this.renderKWHEuro(total.pv.consumption, 'global')}</td>
@@ -291,12 +291,12 @@ export class EnergyGlobal extends React.Component
 		{
 			return (
 				<thead>
-					<tr>
-						<th>Date</th>
+					<tr className="super">
+						<th></th>
 						<th colSpan="2" onClick={() => this.setState({mode: 'global'})}>Grid <i className="scf scf-leaf" /></th>
 					</tr>
 					<tr>
-						<th></th>
+						<th>Date</th>
 						<th>Offpeak</th>
 						<th>Peak</th>
 						<th>Ratio</th>
@@ -309,12 +309,12 @@ export class EnergyGlobal extends React.Component
 		{
 			return (
 				<thead>
-					<tr>
-						<th>Date</th>
+					<tr className="super">
+						<th></th>
 						<th colSpan="3" onClick={() => this.setState({mode: 'global'})}>PV <i className="scf scf-bolt" /></th>
 					</tr>
 					<tr>
-						<th></th>
+						<th>Date</th>
 						<th>
 							<Tooltip content="Photovoltaic gross production, excluding battery.">Prod.</Tooltip>
 						</th>
@@ -336,12 +336,12 @@ export class EnergyGlobal extends React.Component
 		{
 			return (
 				<thead>
-					<tr>
-						<th>Date</th>
+					<tr className="super">
+						<th></th>
 						<th colSpan="2" onClick={() => this.setState({mode: 'global'})}>HWS <i className="scf scf-sun" /></th>
 					</tr>
 					<tr>
-						<th></th>
+						<th>Date</th>
 						<th>Offload</th>
 						<th>Forced</th>
 						<th>Ratio</th>
@@ -360,7 +360,7 @@ export class EnergyGlobal extends React.Component
 
 		return (
 			<div className="sc-logsenergy">
-				<table className="layout-evenodd">
+				<table className="layout-borders">
 					{this.renderHeader()}
 					<tbody>
 						{this.renderHistory()}

@@ -38,25 +38,54 @@ div.sc-logsenergy {
 		th {
 			text-align: left;
 			font-style: italic;
-			text-align: center;
 		}
 
 		thead {
+			tr {
+				th:first-child {
+					padding-left: 10px;
+				}
+
+				th:not(:first-child) {
+					text-align: right;
+				}
+			}
+
 			tr:nth-child(2) {
 				th {
 					padding-bottom: 1rem;
 				}
 			}
+
+			tr.super {
+				th {
+					text-align: center;
+				}
+			}
 		}
 
-		td {
-			padding: 0.5rem;
-			width: 20%;
-			text-align: center;
+		tbody {
+			tr {
+				td:not(:first-child) {
+					text-align: right;
+				}
+
+				td {
+					padding: 0.5rem;
+					width: 20%;
+					text-align: center;
+				}
+
+				td:first-child {
+					font-style: italic;
+				}
+			}
 		}
 
-		td:first-child {
-			font-style: italic;
+		tr.total {
+			td {
+				font-weight: bold;
+			}
 		}
 	}
 }

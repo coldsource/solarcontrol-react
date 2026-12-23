@@ -25,3 +25,30 @@ table.layout-evenodd4 {
 		}
 	}
 }
+
+table.layout-borders {
+	border-collapse: separate;
+	border-spacing: 0 4px;
+	color: $color-text-normal;
+
+	tbody {
+		tr {
+			td:first-child {
+				border-left: 1px solid $color-border;
+				border-radius: 10px 0 0 10px;
+				font-weight: 500;
+				text-align: left;
+			}
+
+			td:last-child {
+				border-right: 1px solid $color-border;
+				border-radius: 0 10px 10px 0;
+			}
+
+			td {
+				border-top: 1px solid $color-border;
+				border-bottom: 1px solid $color-border;
+			}
+		}
+	}
+}
