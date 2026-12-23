@@ -106,6 +106,7 @@ export class Configs extends React.Component
 		{
 			return (
 				<div key="priority" onClick={() => this.tooglePriority()}>
+					<i className="scf scf-hws-prio" />
 					<span>HWS Priority</span>
 				</div>
 			);
@@ -113,6 +114,7 @@ export class Configs extends React.Component
 
 		return (
 			<div key="priority" onClick={() => this.tooglePriority()}>
+				<i className="scf scf-offload-prio" />
 				<span>Offload Priority</span>
 			</div>
 		);

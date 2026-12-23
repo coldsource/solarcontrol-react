@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+
+<svg
+   version="1.1"
+   id="Layer_1"
+   viewBox="0 0 32 32"
+   enable-background="new 0 0 32 32"
+   xml:space="preserve"
+   sodipodi:docname="electrical-svgrepo-com.svg"
+   inkscape:version="1.4.3 (0d15f75042, 2025-12-25)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"><defs
+   id="defs4" /><sodipodi:namedview
+   id="namedview4"
+   pagecolor="#ffffff"
+   bordercolor="#000000"
+   borderopacity="0.25"
+   inkscape:showpageshadow="2"
+   inkscape:pageopacity="0.0"
+   inkscape:pagecheckerboard="0"
+   inkscape:deskcolor="#d1d1d1"
+   inkscape:zoom="6.9609375"
+   inkscape:cx="-2.298541"
+   inkscape:cy="34.262626"
+   inkscape:window-width="1920"
+   inkscape:window-height="1142"
+   inkscape:window-x="0"
+   inkscape:window-y="0"
+   inkscape:window-maximized="1"
+   inkscape:current-layer="Layer_1" />
+<line
+   fill="none"
+   stroke="#000000"
+   stroke-width="2"
+   stroke-miterlimit="10"
+   x1="15"
+   y1="6"
+   x2="26"
+   y2="17"
+   id="line1" />
+<path
+   fill="none"
+   stroke="#000000"
+   stroke-width="2"
+   stroke-miterlimit="10"
+   d="M24,16.1l-5.3,5.3c-0.8,0.8-2.2,0.8-3,0l-5.1-5.1  c-0.8-0.8-0.8-2.2,0-3L15.9,8"
+   id="path1" />
+<line
+   fill="none"
+   stroke="#000000"
+   stroke-width="2"
+   stroke-miterlimit="10"
+   x1="13.2"
+   y1="18.8"
+   x2="5"
+   y2="27"
+   id="line2" />
+<line
+   fill="none"
+   stroke="#000000"
+   stroke-width="2"
+   stroke-miterlimit="10"
+   x1="27.7"
+   y1="9.3"
+   x2="23.3"
+   y2="13.7"
+   id="line3" />
+<line
+   fill="none"
+   stroke="#000000"
+   stroke-width="2"
+   stroke-miterlimit="10"
+   x1="22.7"
+   y1="4.3"
+   x2="18.3"
+   y2="8.7"
+   id="line4" />
+<g
+   style="fill:none"
+   id="g4"
+   transform="matrix(0.54285513,0,0,0.54285513,18.270744,19.539806)"><path
+     fill-rule="evenodd"
+     clip-rule="evenodd"
+     d="M 5.5,12.0002 C 5.50024,8.66068 7.85944,5.78639 11.1348,5.1351 14.4102,4.48382 17.6895,6.23693 18.9673,9.32231 20.2451,12.4077 19.1655,15.966 16.3887,17.8212 13.6119,19.6764 9.91127,19.3117 7.55,16.9502 6.23728,15.6373 5.49987,13.8568 5.5,12.0002 Z"
+     stroke="#000000"
+     stroke-width="1.5"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     id="path1-5" /><path
+     d="m 9,12.0002 2.333,2.333 L 16,9.66724"
+     stroke="#000000"
+     stroke-width="1.5"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     id="path2-0" /></g></svg>
