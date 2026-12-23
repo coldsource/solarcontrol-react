@@ -11,7 +11,7 @@ export class DateOnly extends React.Component
 		const month = d.toLocaleString('default', { month: 'short' });
 
 		return (
-			<span>{day} {month}</span>
+			<span>{day}&#160;{month}</span>
 		);
 	}
 }
