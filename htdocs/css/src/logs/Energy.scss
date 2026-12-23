@@ -71,13 +71,20 @@ div.sc-logsenergy {
 				}
 
 				td {
-					padding: 0.5rem;
+					padding-top: 0.5rem;
+					padding-bottom: 0.5rem;
+					padding-left: 5px;
+					padding-right: 5px;
 					width: 20%;
-					text-align: center;
 				}
 
 				td:first-child {
 					font-style: italic;
+					padding-left: 0.5rem;
+				}
+
+				td:last-child {
+					padding-right: 0.5rem;
 				}
 			}
 		}
