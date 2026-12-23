@@ -107,24 +107,28 @@ export class App extends React.Component
 
 	renderMenuBattery() {
 		const battery = this.devices.GetBattery();
+		const path = this.getPath();
+
 		if(battery===null)
 			return;
 
 		if(!battery.enabled)
 			return;
 
-		return (<i className="scf scf-battery" onClick={() => this.changeURL('?loc=batterystate')}></i>);
+		return (<i className={"scf scf-battery" + ((path=='batterystate')?' active':'')} onClick={() => this.changeURL('?loc=batterystate')}></i>);
 	}
 
 	renderMenu() {
+		const path = this.getPath();
+
 		return (
 			<div className="menu">
-				<i className="scf scf-meter" onClick={() => this.changeURL('?loc=meter')} />
-				<i className="scf scf-plug" onClick={() => this.changeURL('?loc=deviceselectrical')} />
-				<i className="scf scf-weather" onClick={() => this.changeURL('?loc=devicesht')} />
+				<i className={"scf scf-meter" + ((path=='meter' || path=='')?' active':'')} onClick={() => this.changeURL('?loc=meter')} />
+				<i className={"scf scf-plug" + ((path=='deviceselectrical')?' active':'')} onClick={() => this.changeURL('?loc=deviceselectrical')} />
+				<i className={"scf scf-weather" + ((path=='devicesht')?' active':'')} onClick={() => this.changeURL('?loc=devicesht')} />
 				{this.renderMenuBattery()}
-				<i className="scf scf-electricity" onClick={() => this.changeURL('?loc=energy')} />
-				<i className="scf scf-settings" onClick={() => this.changeURL('?loc=config')} />
+				<i className={"scf scf-electricity" + ((path=='energy')?' active':'')} onClick={() => this.changeURL('?loc=energy')} />
+				<i className={"scf scf-settings" + ((path=='config')?' active':'')} onClick={() => this.changeURL('?loc=config')} />
 			</div>
 		);
 	}

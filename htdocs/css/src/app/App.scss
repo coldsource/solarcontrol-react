@@ -1,3 +1,5 @@
+$menu-color: #263b5d;
+
 div.sc-app {
 	max-width: $max-app-width;
 	margin: auto;
@@ -10,6 +12,13 @@ div.sc-app {
 
 		i {
 			text-align: center;
+
+			&.active {
+				background-color: $color-card-background;
+				border-radius: $border-radius;
+				color: $menu-color;
+				border: 1px solid $menu-color;
+			}
 		}
 	}
 

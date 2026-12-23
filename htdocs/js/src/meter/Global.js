@@ -366,76 +366,78 @@ export class Global extends React.Component
 
 	render() {
 		return (
-			<div className="sc-meter-global">
+			<div>
 				{this.renderAbsence()}
-				<div className="production">
-					{this.renderGrid()}
-					{this.renderBattery()}
-					{this.renderPV()}
-				</div>
-				<div className="network">
-					<div className="connector-grid">
-						{this.state.grid<0?(<img className="arrow-grid" src="/images/arrow-up.svg" />):''}
-						{this.state.grid>=0?(<img className="arrow-bolt" src="/images/arrow-right.svg" />):''}
-						<Tooltip content="Instant power currently taken from or sent back to the grid">
-							<span className="meter grid"><KW value={this.state.grid} /></span>
+				<div className="sc-meter-global">
+					<div className="production">
+						{this.renderGrid()}
+						{this.renderBattery()}
+						{this.renderPV()}
+					</div>
+					<div className="network">
+						<div className="connector-grid">
+							{this.state.grid<0?(<img className="arrow-grid" src="/images/arrow-up.svg" />):''}
+							{this.state.grid>=0?(<img className="arrow-bolt" src="/images/arrow-right.svg" />):''}
+							<Tooltip content="Instant power currently taken from or sent back to the grid">
+								<span className="meter grid"><KW value={this.state.grid} /></span>
+							</Tooltip>
+						</div>
+						<div className="mix">
+							{this.renderBatteryConnector()}
+							<div className="round bolt" style={this.calcPowerMixStyle()}>
+								<div><i className="scf scf-bolt" /></div>
+							</div>
+						</div>
+						<div className="connector-pv">
+							<img className="arrow-bolt" src="/images/arrow-left.svg" />
+							<Tooltip content="Instant power currently produced by PV">
+								<span className="meter pv"><KW value={this.state.pv} /></span>
+							</Tooltip>
+						</div>
+					</div>
+					<div className="network-vert">
+						<img className="arrow-down" src="/images/arrow-down.svg" />
+						<Tooltip content="Instant power currently consumed by the house">
+							<span className="meter"><KW value={this.state.total} /></span>
 						</Tooltip>
 					</div>
-					<div className="mix">
-						{this.renderBatteryConnector()}
-						<div className="round bolt" style={this.calcPowerMixStyle()}>
-							<div><i className="scf scf-bolt" /></div>
-						</div>
-					</div>
-					<div className="connector-pv">
-						<img className="arrow-bolt" src="/images/arrow-left.svg" />
-						<Tooltip content="Instant power currently produced by PV">
-							<span className="meter pv"><KW value={this.state.pv} /></span>
+					<div className="home" style={this.calcEnergyMixStyle()}>
+						<Tooltip content="Percent of energy consumed from PV for the day">
+							<span><span>{this.getPVRatio().toFixed(0) + '% PV'}</span></span>
+						</Tooltip>
+						<i className="scf scf-house" />
+						<Tooltip content="Total amount of energy consumed for the day (PV + Grid, ignoring export)">
+							<span className="energy"><KWh value={this.state.grid_energy + this.state.pv_energy + this.state.battery_energy - this.state.grid_exported_energy} /></span>
 						</Tooltip>
 					</div>
-				</div>
-				<div className="network-vert">
-					<img className="arrow-down" src="/images/arrow-down.svg" />
-					<Tooltip content="Instant power currently consumed by the house">
-						<span className="meter"><KW value={this.state.total} /></span>
-					</Tooltip>
-				</div>
-				<div className="home" style={this.calcEnergyMixStyle()}>
-					<Tooltip content="Percent of energy consumed from PV for the day">
-						<span><span>{this.getPVRatio().toFixed(0) + '% PV'}</span></span>
-					</Tooltip>
-					<i className="scf scf-house" />
-					<Tooltip content="Total amount of energy consumed for the day (PV + Grid, ignoring export)">
-						<span className="energy"><KWh value={this.state.grid_energy + this.state.pv_energy + this.state.battery_energy - this.state.grid_exported_energy} /></span>
-					</Tooltip>
-				</div>
-				<div className="home-devices">
-					<div>
+					<div className="home-devices">
 						<div>
-							<div className="network-vert">
-								<img className="arrow-down" src="/images/arrow-down.svg" />
-								<Tooltip content="Instant power HWS">
-									<span className="meter"><KW value={this.state.hws} /></span>
-								</Tooltip>
-							</div>
-							{this.renderHWS()}
-						</div>
-					</div>
-					<div>
-						<div className="label">Available power</div>
-						<div>
-							<div className="network-vert">
-								<img className="arrow-down" src="/images/arrow-down.svg" />
-								<Tooltip content="Instant power available after filling HWS">
-									<span className="meter"><KW value={this.state.net_available} /></span>
-								</Tooltip>
-							</div>
-							<div className="round">
-								<div><i className="scf scf-available-energy" /></div>
+							<div>
+								<div className="network-vert">
+									<img className="arrow-down" src="/images/arrow-down.svg" />
+									<Tooltip content="Instant power HWS">
+										<span className="meter"><KW value={this.state.hws} /></span>
+									</Tooltip>
+								</div>
+								{this.renderHWS()}
 							</div>
 						</div>
+						<div>
+							<div className="label">Available power</div>
+							<div>
+								<div className="network-vert">
+									<img className="arrow-down" src="/images/arrow-down.svg" />
+									<Tooltip content="Instant power available after filling HWS">
+										<span className="meter"><KW value={this.state.net_available} /></span>
+									</Tooltip>
+								</div>
+								<div className="round">
+									<div><i className="scf scf-available-energy" /></div>
+								</div>
+							</div>
+						</div>
+						{this.renderTopDevice()}
 					</div>
-					{this.renderTopDevice()}
 				</div>
 			</div>
 		);
