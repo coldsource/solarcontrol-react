@@ -22,7 +22,7 @@ export class Percent extends React.Component
 		if(isNaN(pct))
 			return '';
 
-		return parseInt(pct) + ' %';
+		return parseInt(pct) + "\u00A0%";
 	}
 
 	render() {
