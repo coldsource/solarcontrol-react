@@ -10,15 +10,22 @@ div.sc-app {
 		z-index: 1000;
 
 		font-size: 2.5rem;
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(3rem, 1fr));
 		margin: 0px auto 1rem auto;
 		box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 		border-radius: $border-radius;
 		background: white;
 
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: 1fr;
+		justify-items: center;
+		align-items: center;
+		padding-bottom: 5px;
+		padding-top: 5px;
+
 		i {
 			text-align: center;
+			padding: 5px;
 
 			&.active {
 				background-color: $color-card-background;
