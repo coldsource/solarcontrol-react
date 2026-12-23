@@ -5,6 +5,7 @@ import {SOC} from '../ui/SOC.js';
 import {KW} from '../ui/KW.js';
 import {Time} from '../ui/Time.js';
 import {DeviceTile} from '../ui/DeviceTile.js';
+import {Tooltip} from '../ui/Tooltip.js';
 
 export class BatteryState extends React.Component
 {
@@ -78,10 +79,12 @@ export class BatteryState extends React.Component
 
 		return (
 			<li>
-				<div className="icon">
-					<i className="scf scf-thermometer"></i>
-				</div>
-				<div className="text">{battery.temperature.toFixed(1)}&#160;°C</div>
+				<Tooltip content="Battery temperature">
+					<div className="icon">
+						<i className="scf scf-thermometer"></i>
+					</div>
+					<div className="text">{battery.temperature.toFixed(1)}&#160;°C</div>
+				</Tooltip>
 			</li>
 		);
 	}
@@ -115,10 +118,12 @@ export class BatteryState extends React.Component
 
 		return (
 			<li>
-				<div className="icon">
-					<i className="scf scf-pv"></i>
-				</div>
-				<div className="text">{battery.offload_state=='allowed'?'Offload on':'Offload off'}</div>
+				<Tooltip content="Is offload allowed by the current SOC and configured parameters. If ON, devices will be switched on according to your offload configuration.">
+					<div className="icon">
+						<i className="scf scf-pv"></i>
+					</div>
+					<div className="text">{battery.offload_state=='allowed'?'Offload on':'Offload off'}</div>
+				</Tooltip>
 			</li>
 		);
 	}
@@ -133,10 +138,12 @@ export class BatteryState extends React.Component
 
 		return (
 			<li>
-				<div className="icon">
-					<i className="scf scf-battery-bolt-charge"></i>
-				</div>
-				<div className="text">Charge required</div>
+				<Tooltip content="SOC is low and battery needs to be charged in the next configured period.">
+					<div className="icon">
+						<i className="scf scf-battery-bolt-charge"></i>
+					</div>
+					<div className="text">Charge required</div>
+				</Tooltip>
 			</li>
 		);
 	}
@@ -145,15 +152,17 @@ export class BatteryState extends React.Component
 		const battery = this.state.devicebattery;
 		return (
 			<li>
-				<div className="icon">
-					<i className={"scf " + (battery.state=='battery'?'scf-battery':'scf-electricity')}></i>
-				</div>
-				<div className="text">{battery.state=='battery'?'Battery':'Grid'}</div>
+				<Tooltip content="Battery state, ie battery or grid">
+					<div className="icon">
+						<i className={"scf " + (battery.state=='battery'?'scf-battery':'scf-electricity')}></i>
+					</div>
+					<div className="text">{battery.state=='battery'?'Battery':'Grid'}</div>
+				</Tooltip>
 			</li>
 		);
 	}
 
-	renderBatteryState() {
+	renderSOCState() {
 		const battery = this.state.devicebattery;
 		const soc_states = {
 			float: {icon: 'scf-balance', label: 'Float'},
@@ -164,10 +173,12 @@ export class BatteryState extends React.Component
 
 		return (
 			<li>
-				<div className="icon">
-					<i className={"scf " + soc_states[battery.soc_state].icon}></i>
-				</div>
-				<div className="text">{soc_states[battery.soc_state].label}</div>
+				<Tooltip content="SOC (State Of Charge) state. Can be charging, discharging, float (battery is maintained at current SOC), or backup if battery is too low">
+					<div className="icon">
+						<i className={"scf " + soc_states[battery.soc_state].icon}></i>
+					</div>
+					<div className="text">{soc_states[battery.soc_state].label}</div>
+				</Tooltip>
 			</li>
 		);
 	}
@@ -176,10 +187,12 @@ export class BatteryState extends React.Component
 		const battery = this.state.devicebattery;
 		return (
 			<li>
-				<div className="icon">
-					<i className="scf scf-battery-voltage"></i>
-				</div>
-				<div className="text">{battery.voltage.toFixed(2)}&#160;V</div>
+				<Tooltip content="Battery voltage">
+					<div className="icon">
+						<i className="scf scf-battery-voltage"></i>
+					</div>
+					<div className="text">{battery.voltage.toFixed(2)}&#160;V</div>
+				</Tooltip>
 			</li>
 		);
 	}
@@ -188,10 +201,12 @@ export class BatteryState extends React.Component
 		const battery = this.state.devicebattery;
 		return (
 			<li>
-				<div className="icon">
-					<i className="scf scf-current-dc"></i>
-				</div>
-				<div className="text">{Math.abs(battery.current).toFixed(1)}&#160;A</div>
+				<Tooltip content="Battery current. If charging, this is the current going from charger into the battery. If discharging, this is the current going from the battery to the inverter.">
+					<div className="icon">
+						<i className="scf scf-current-dc"></i>
+					</div>
+					<div className="text">{Math.abs(battery.current).toFixed(1)}&#160;A</div>
+				</Tooltip>
 			</li>
 		);
 	}
@@ -201,10 +216,12 @@ export class BatteryState extends React.Component
 		const power = Math.abs(this.state.devicebattery.voltage * this.state.devicebattery.current);
 		return (
 			<li>
-				<div className="icon">
-					<i className="scf scf-bolt"></i>
-				</div>
-				<div className="text"><KW value={power} /></div>
+				<Tooltip content="If charging, this is the power delivered by the battery. If discharging this is the charging power.">
+					<div className="icon">
+						<i className="scf scf-bolt"></i>
+					</div>
+					<div className="text"><KW value={power} /></div>
+				</Tooltip>
 			</li>
 		);
 	}
@@ -228,7 +245,7 @@ export class BatteryState extends React.Component
 				{this.renderSOC()}
 				<ul className="layout-tiles">
 					{this.renderState()}
-					{this.renderBatteryState()}
+					{this.renderSOCState()}
 					{this.renderBatteryVoltage()}
 					{this.renderBatteryCurrent()}
 					{this.renderBatteryPower()}
