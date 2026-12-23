@@ -96,30 +96,54 @@ export class Energy extends React.Component
 	}
 
 	renderToolsBtn() {
+		if(this.state.device!='')
+			return; // No buttons when specific device is ON
+
 		if(this.state.day===false)
 		{
 			return (
-				<div>
-					{this.renderDeviceBtn()}
-					<span>
-						<i className="scf scf-euro" onClick={ () => this.setState({unit: this.state.unit=='kwh'?'euro':'kwh'}) } />
-					</span>
-					<span>
-						<i className="scf scf-graph" onClick={ () => this.setState({graph_type: 'monthly'}) } />
-					</span>
-				</div>
+				<React.Fragment>
+					<i className="scf scf-euro" onClick={ () => this.setState({unit: this.state.unit=='kwh'?'euro':'kwh'}) } />
+					<i className="scf scf-graph" onClick={ () => this.setState({graph_type: 'monthly'}) } />
+				</React.Fragment>
 			);
 		}
 
 		return (
-			<div>
-				<span>
-					<i className="scf scf-graph-mag" onClick={ () => this.setState({graph_type: 'detail'}) } />
-				</span>
-				<span>
-					<i className="scf scf-graph" onClick={ () => this.setState({graph_type: 'global'}) } />
-				</span>
-			</div>
+			<React.Fragment>
+				<i className="scf scf-graph-mag" onClick={ () => this.setState({graph_type: 'detail'}) } />
+				<i className="scf scf-graph" onClick={ () => this.setState({graph_type: 'global'}) } />
+			</React.Fragment>
+		);
+	}
+
+	renderHeaderSubtitle() {
+		if(this.state.day!==false)
+			return (<h2><DateOnly value={this.state.day} /></h2>);
+
+		const device_name = this.state.device!=''?'« ' + this.state.device + ' » ':'';
+
+		if(this.state.mbefore==-1)
+			return (<h2>{device_name}For the last 30 days</h2>);
+
+		if(this.state.mbefore==0)
+			return (<h2>{device_name}For the current month</h2>);
+
+		const date = new Date();
+		date.setDate(1); // First of the month to avoid error with ending months
+		date.setMonth(date.getMonth() - this.state.mbefore);
+		return (<h2>{device_name}{date.toLocaleString('en-US', { month: 'long', year: 'numeric' })}</h2>);
+	}
+
+	renderHeaderActions() {
+		if(this.state.day!==false)
+			return;
+
+		return (
+			<React.Fragment>
+				{this.renderDeviceBtn()}
+				{this.renderToolsBtn()}
+			</React.Fragment>
 		);
 	}
 
@@ -135,11 +159,20 @@ export class Energy extends React.Component
 
 		return (
 			<div className="sc-energy">
+				<div className="layout-header">
+					<div className="summary">
+						<h1>Energy statistics</h1>
+						{this.renderHeaderSubtitle()}
+					</div>
+					<div className="actions">
+						{this.renderHeaderActions()}
+					</div>
+				</div>
 				{this.renderGraph()}
 				<div className="header">
 					{this.renderBackBtn()}
 					{this.renderDateBtn()}
-					{this.renderToolsBtn()}
+					<div></div>
 				</div>
 				{this.renderTab()}
 			</div>
